@@ -1,0 +1,35 @@
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+data/raw/
+data/processed/*.tif
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.tif
+*.tiff
+*.zip
+*.npy
+*.npz
+features/
+.cache/
+data/cache/
+.env
+*.key
+
+# --- EuroSAT data: ignore heavy archive, keep small split lists ---
+data/eurosat/*
+!data/eurosat/eurosat-train.txt
+!data/eurosat/eurosat-val.txt
+!data/eurosat/eurosat-test.txt
+!data/eurosat/eurosat-spatial-train.txt
+!data/eurosat/eurosat-spatial-val.txt
+!data/eurosat/eurosat-spatial-test.txt
+
+# --- committed small index files (nested stratified subsets) ---
+!data/splits/
+!data/splits/*.npy
+PRIVATE.md

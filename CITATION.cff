@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "EuroSAT: do Sentinel-2 foundation models need fewer labels than ImageNet models?"
+type: software
+authors:
+  - family-names: Ghanchi
+    given-names: Kasim
+repository-code: "https://github.com/kasim672/eurosat-foundation-model-label-efficiency"
+license: MIT
+date-released: "2026-11-29"

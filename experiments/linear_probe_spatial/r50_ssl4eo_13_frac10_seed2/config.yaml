@@ -1,0 +1,9 @@
+backbone: r50_ssl4eo_13
+split: spatial
+fraction: 0.1
+seed: 2
+n_train_images: 1622
+weight_decay: 0.0001
+val_macro_f1: 0.9493
+wd_grid: [0.0001, 0.01, 1.0]
+epochs: 300

@@ -1,0 +1,8 @@
+backbone: r50_ssl4eo_rgb
+fraction: 0.01
+seed: 1
+n_train_images: 163
+weight_decay: 0.0001
+val_macro_f1: 0.9069
+wd_grid: [0.0001, 0.01, 1.0]
+epochs: 300

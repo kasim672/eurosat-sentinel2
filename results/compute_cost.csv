@@ -1,0 +1,8 @@
+backbone,n_params,feat_dim,extraction_sec,peak_vram_mb,norm,bands,weight_enum
+r50_imagenet_rgb,23508032,2048,44.04,840.3,train_zscore,B04|B03|B02,timm_imagenet
+r50_imagenet_13,23539392,2048,46.33,1213.4,train_zscore,B01|B02|B03|B04|B05|B06|B07|B08|B09|B10|B11|B12|B08A,timm_imagenet
+r50_ssl4eo_rgb,23508032,2048,44.99,840.3,div10000,B04|B03|B02,ResNet50_Weights.SENTINEL2_RGB_MOCO
+r50_ssl4eo_13,23539392,2048,54.04,1213.4,div10000,B01|B02|B03|B04|B05|B06|B07|B08|B08A|B09|B10|B11|B12,ResNet50_Weights.SENTINEL2_ALL_MOCO
+vit_imagenet_rgb,21665664,384,25.92,522.8,train_zscore,B04|B03|B02,timm_imagenet
+vit_imagenet_13,22648704,384,32.25,892.6,train_zscore,B01|B02|B03|B04|B05|B06|B07|B08|B09|B10|B11|B12|B08A,timm_imagenet
+vit_ssl4eo_13,22648704,384,36.87,892.0,div10000,B01|B02|B03|B04|B05|B06|B07|B08|B08A|B09|B10|B11|B12,ViTSmall16_Weights.SENTINEL2_ALL_MOCO

@@ -1,0 +1,13 @@
+imagenet_model,ssl4eo_model,ssl_fraction,ssl_n_labels,ssl_target_accuracy,imagenet_labels_needed,imagenet_to_ssl_label_ratio,flag
+r50_imagenet_13,r50_ssl4eo_13,0.01,163,0.9402,>16200 (>100%),nan,>100%
+r50_imagenet_13,r50_ssl4eo_13,0.05,810,0.9648,>16200 (>100%),nan,>100%
+r50_imagenet_13,r50_ssl4eo_13,0.1,1620,0.9722,>16200 (>100%),nan,>100%
+vit_imagenet_13,vit_ssl4eo_13,0.01,163,0.9323,1558,9.56,interp
+vit_imagenet_13,vit_ssl4eo_13,0.05,810,0.9594,>16200 (>100%),nan,>100%
+vit_imagenet_13,vit_ssl4eo_13,0.1,1620,0.9646,>16200 (>100%),nan,>100%
+r50_imagenet_rgb,r50_ssl4eo_rgb,0.01,163,0.918,776,4.76,interp
+r50_imagenet_rgb,r50_ssl4eo_rgb,0.05,810,0.9507,6667,8.23,interp
+r50_imagenet_rgb,r50_ssl4eo_rgb,0.1,1620,0.9587,11877,7.33,interp
+best_imagenet,r50_ssl4eo_13,0.01,163,0.9402,1359,8.34,interp
+best_imagenet,r50_ssl4eo_13,0.05,810,0.9648,>16200 (>100%),nan,>100%
+best_imagenet,r50_ssl4eo_13,0.1,1620,0.9722,>16200 (>100%),nan,>100%

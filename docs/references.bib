@@ -1,0 +1,135 @@
+% References: EuroSAT foundation-model label efficiency
+% Verification notes are in literature_review.md. Fields marked UNVERIFIED have not been
+% checked against the primary source.
+
+@article{helber2019eurosat,
+  title   = {{EuroSAT}: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification},
+  author  = {Helber, Patrick and Bischke, Benjamin and Dengel, Andreas and Borth, Damian},
+  journal = {IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing (JSTARS)},
+  volume  = {12},
+  number  = {7},
+  pages   = {2217--2226},
+  year    = {2019},
+  doi     = {10.1109/JSTARS.2019.2918242},
+  note    = {VERIFIED title/content via arXiv:1709.00029; JSTARS volume/pages/DOI UNVERIFIED by direct fetch}
+}
+
+@inproceedings{helber2018introducing,
+  title     = {Introducing {EuroSAT}: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification},
+  author    = {Helber, Patrick and Bischke, Benjamin and Dengel, Andreas and Borth, Damian},
+  booktitle = {IEEE International Geoscience and Remote Sensing Symposium (IGARSS)},
+  year      = {2018},
+  eprint    = {1709.00029},
+  archivePrefix = {arXiv},
+  note      = {VERIFIED: arXiv:1709.00029 abstract (13 bands, 10 classes, 27,000 images)}
+}
+
+@article{wang2023ssl4eos12,
+  title   = {{SSL4EO-S12}: A Large-Scale Multi-Modal, Multi-Temporal Dataset for Self-Supervised Learning in Earth Observation},
+  author  = {Wang, Yi and Braham, Nassim Ait Ali and Xiong, Zhitong and Liu, Chenying and Albrecht, Conrad M and Zhu, Xiao Xiang},
+  journal = {IEEE Geoscience and Remote Sensing Magazine},
+  year    = {2023},
+  eprint  = {2211.07044},
+  archivePrefix = {arXiv},
+  note    = {VERIFIED title + arXiv id + methods (MoCo-v2, DINO, MAE, data2vec). Author list from repo zhu-xlab/SSL4EO-S12; GRSM vol/pages UNVERIFIED}
+}
+
+@article{wang2025ssl4eos12v11,
+  title   = {{SSL4EO-S12} v1.1: A Multimodal, Multiseasonal Dataset for Pretraining, Updated},
+  author  = {Wang, Yi and others},
+  year    = {2025},
+  eprint  = {2503.00168},
+  archivePrefix = {arXiv},
+  note    = {VERIFIED title/abstract; full author list UNVERIFIED}
+}
+
+@inproceedings{cong2022satmae,
+  title     = {{SatMAE}: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery},
+  author    = {Cong, Yezhen and Khanna, Samar and Meng, Chenlin and Liu, Patrick and Rozi, Erik and He, Yutong and Burke, Marshall and Lobell, David B and Ermon, Stefano},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  eprint    = {2207.08051},
+  archivePrefix = {arXiv},
+  note      = {VERIFIED title + NeurIPS 2022 via proceedings.neurips.cc}
+}
+
+@inproceedings{noman2024satmaepp,
+  title     = {Rethinking Transformers Pre-training for Multi-Spectral Satellite Imagery ({SatMAE++})},
+  author    = {Noman, Mubashir and Naseer, Muzammal and Cholakkal, Hisham and Anwer, Rao Muhammad and Khan, Salman and Khan, Fahad Shahbaz},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2024},
+  eprint    = {2403.05419},
+  archivePrefix = {arXiv},
+  note      = {VERIFIED title/abstract via arXiv:2403.05419; CVPR venue widely reported}
+}
+
+@article{szwarcman2024prithvi2,
+  title   = {{Prithvi-EO-2.0}: A Versatile Multi-Temporal Foundation Model for Earth Observation Applications},
+  author  = {Szwarcman, Daniela and Roy, Sujit and Fraccaro, Paolo and others},
+  year    = {2024},
+  eprint  = {2412.02732},
+  archivePrefix = {arXiv},
+  note    = {VERIFIED title, lead author, 4.2M HLS time-series samples at 30 m (abstract)}
+}
+
+@inproceedings{fuller2023croma,
+  title     = {{CROMA}: Remote Sensing Representations with Contrastive Radar-Optical Masked Autoencoders},
+  author    = {Fuller, Anthony and Millard, Koreen and Green, James R},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  eprint    = {2311.00566},
+  archivePrefix = {arXiv},
+  note      = {PARTIALLY VERIFIED: title/venue from literature; arXiv id UNVERIFIED}
+}
+
+@article{xiong2024dofa,
+  title   = {Neural Plasticity-Inspired Multimodal Foundation Model for Earth Observation ({DOFA})},
+  author  = {Xiong, Zhitong and Wang, Yi and Zhang, Fahong and Stewart, Adam J and others},
+  year    = {2024},
+  eprint  = {2403.15356},
+  archivePrefix = {arXiv},
+  note    = {PARTIALLY VERIFIED: appears as DOFA in GEO-Bench evals; arXiv id UNVERIFIED}
+}
+
+@inproceedings{lacoste2023geobench,
+  title     = {{GEO-Bench}: Toward Foundation Models for Earth Monitoring},
+  author    = {Lacoste, Alexandre and Lehmann, Nils and Rodriguez, Pau and Sherwin, Evan David and others},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  year      = {2023},
+  eprint    = {2306.03831},
+  archivePrefix = {arXiv},
+  note      = {VERIFIED title + NeurIPS 2023 (6 classification + 6 segmentation tasks)}
+}
+
+@article{geobench2_2025,
+  title   = {From Performance to Capability, Rethinking Evaluation in Geospatial AI ({GEO-Bench-2})},
+  author  = {others},
+  year    = {2025},
+  eprint  = {2511.15658},
+  archivePrefix = {arXiv},
+  note    = {VERIFIED abstract: 19 datasets; author list UNVERIFIED}
+}
+
+@article{marsocci2024pangaea,
+  title   = {{PANGAEA}: A Global and Inclusive Benchmark for Geospatial Foundation Models},
+  author  = {Marsocci, Valerio and others},
+  year    = {2024},
+  eprint  = {2412.04204},
+  archivePrefix = {arXiv},
+  note    = {PARTIALLY VERIFIED: known GFM benchmark; arXiv id/authors UNVERIFIED}
+}
+
+@inproceedings{stewart2023ssl4eol,
+  title     = {{SSL4EO-L}: Datasets and Foundation Models for Landsat Imagery},
+  author    = {Stewart, Adam J and Lehmann, Nils and Corley, Isaac and Wang, Yi and Chang, Yi-Chia and Ait Ali Braham, Nassim and Sehgal, Shradha and Robinson, Caleb and Banerjee, Arindam},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS) Datasets and Benchmarks Track},
+  year      = {2023},
+  note      = {VERIFIED title + NeurIPS 2023 via proceedings.neurips.cc}
+}
+
+@misc{torchgeo,
+  title  = {{TorchGeo}: Deep Learning Datasets and Models for Geospatial Data},
+  author = {Stewart, Adam J and Robinson, Caleb and Corley, Isaac A and Ortiz, Anthony and Lavista Ferres, Juan M and Banerjee, Arindam},
+  howpublished = {\url{https://github.com/microsoft/torchgeo}},
+  note   = {Software. Version used in this repository: 0.8.1}
+}

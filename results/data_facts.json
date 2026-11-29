@@ -1,0 +1,62 @@
+{
+  "N_total": 27000,
+  "image_shape": [
+    13,
+    64,
+    64
+  ],
+  "dtype": "uint16",
+  "band_order_in_file": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B08A"
+  ],
+  "value_min_sample": 1,
+  "value_max_sample": 20962,
+  "n_train": 16200,
+  "n_val": 5400,
+  "n_test": 5400,
+  "num_classes": 10,
+  "class_counts_train": [
+    1791,
+    1787,
+    1799,
+    1505,
+    1492,
+    1195,
+    1481,
+    1863,
+    1460,
+    1827
+  ],
+  "rgb_band_indices_in_file": [
+    3,
+    2,
+    1
+  ],
+  "ssl4eo_reorder_indices_from_file": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    8,
+    9,
+    10,
+    11
+  ]
+}

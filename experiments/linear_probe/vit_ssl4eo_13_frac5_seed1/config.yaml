@@ -1,0 +1,8 @@
+backbone: vit_ssl4eo_13
+fraction: 0.05
+seed: 1
+n_train_images: 810
+weight_decay: 0.01
+val_macro_f1: 0.9584
+wd_grid: [0.0001, 0.01, 1.0]
+epochs: 300

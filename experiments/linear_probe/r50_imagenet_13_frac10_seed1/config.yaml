@@ -1,0 +1,8 @@
+backbone: r50_imagenet_13
+fraction: 0.1
+seed: 1
+n_train_images: 1620
+weight_decay: 0.01
+val_macro_f1: 0.9021
+wd_grid: [0.0001, 0.01, 1.0]
+epochs: 300

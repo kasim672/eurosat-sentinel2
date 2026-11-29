@@ -1,0 +1,125 @@
+{
+  "errors": [],
+  "torchgeo_version": "0.8.1",
+  "ResNet50": {
+    "SENTINEL2_RGB_MOCO": {
+      "in_chans": 3,
+      "bands": [
+        "B4",
+        "B3",
+        "B2"
+      ],
+      "num_bands": 3,
+      "transform_repr": "Sequential(\n  (0): Resize(size=[256, 256], interpolation=InterpolationMode.BILINEAR, antialias=True)\n  (1): CenterCrop(size=(224, 224))\n  (2): Normalize(mean=[0], std=[10000], inplace=True)\n)",
+      "norm_mean": [
+        0
+      ],
+      "norm_std": [
+        10000
+      ],
+      "meta_keys": [
+        "bands",
+        "dataset",
+        "in_chans",
+        "model",
+        "publication",
+        "repo",
+        "ssl_method"
+      ]
+    },
+    "SENTINEL2_ALL_MOCO": {
+      "in_chans": 13,
+      "bands": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8a",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "num_bands": 13,
+      "transform_repr": "Sequential(\n  (0): Resize(size=[256, 256], interpolation=InterpolationMode.BILINEAR, antialias=True)\n  (1): CenterCrop(size=(224, 224))\n  (2): Normalize(mean=[0], std=[10000], inplace=True)\n)",
+      "norm_mean": [
+        0
+      ],
+      "norm_std": [
+        10000
+      ],
+      "meta_keys": [
+        "bands",
+        "dataset",
+        "in_chans",
+        "model",
+        "publication",
+        "repo",
+        "ssl_method"
+      ]
+    }
+  },
+  "ViTSmall16_all_members": [
+    "LANDSAT_TM_TOA_MOCO",
+    "LANDSAT_TM_TOA_SIMCLR",
+    "LANDSAT_ETM_TOA_MOCO",
+    "LANDSAT_ETM_TOA_SIMCLR",
+    "LANDSAT_ETM_SR_MOCO",
+    "LANDSAT_ETM_SR_SIMCLR",
+    "LANDSAT_OLI_TIRS_TOA_MOCO",
+    "LANDSAT_OLI_TIRS_TOA_SIMCLR",
+    "LANDSAT_OLI_SR_MOCO",
+    "LANDSAT_OLI_SR_SIMCLR",
+    "SENTINEL2_ALL_CLOSP",
+    "SENTINEL2_ALL_DINO",
+    "SENTINEL2_ALL_MOCO",
+    "SENTINEL2_ALL_MAE",
+    "SENTINEL2_ALL_FGMAE",
+    "SENTINEL1_GRD_CLOSP",
+    "SENTINEL1_GRD_MAE",
+    "SENTINEL1_GRD_FGMAE"
+  ],
+  "ViTSmall16": {
+    "SENTINEL2_ALL_MOCO": {
+      "in_chans": 13,
+      "bands": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B8a",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "num_bands": 13,
+      "transform_repr": "Sequential(\n  (0): Resize(size=[256, 256], interpolation=InterpolationMode.BILINEAR, antialias=True)\n  (1): CenterCrop(size=(224, 224))\n  (2): Normalize(mean=[0], std=[10000], inplace=True)\n)",
+      "norm_mean": [
+        0
+      ],
+      "norm_std": [
+        10000
+      ],
+      "meta_keys": [
+        "bands",
+        "dataset",
+        "in_chans",
+        "model",
+        "publication",
+        "repo",
+        "ssl_method"
+      ]
+    },
+    "SENTINEL2_RGB_MOCO": "MISSING"
+  },
+  "vit_rgb_ssl4eo_available": false
+}

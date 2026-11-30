@@ -3,6 +3,57 @@
 [![tests](https://github.com/kasim672/eurosat-sentinel2/actions/workflows/tests.yml/badge.svg)](https://github.com/kasim672/eurosat-sentinel2/actions/workflows/tests.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
+![Status: linear probes done, fine-tuning not run](https://img.shields.io/badge/status-linear%20probes%20done%2C%20fine--tuning%20not%20run-orange.svg)
+
+This repository measures how many labelled images frozen backbones need for 10-class land-use classification on EuroSAT, comparing Sentinel-2 self-supervised weights (SSL4EO-S12) with ImageNet weights.
+A logistic-regression head is trained on 1%, 5%, 10% and 100% of the labels, on a random split and on a longitude-based spatial split (168 linear-probe runs, 3 seeds).
+With 1% of the labels (163 images) the SSL4EO ResNet50 on 13 bands reaches 0.940 test accuracy, against 0.789 for the ImageNet ResNet50 on 13 bands.
+Fine-tuning, LoRA, Prithvi-EO-2.0 and GEO-Bench code is written and unit-tested but has not been run, so no result for those exists.
+
+## At a glance
+
+| Item | Detail |
+|---|---|
+| Research question | Do Sentinel-2 pretrained models need fewer labels than ImageNet models, and does the saving hold on a spatially separated test region? |
+| Data | EuroSAT multispectral, 27,000 patches, 13 bands, 10 classes; random and longitude-based splits, 16,200 / 5,400 / 5,400 |
+| Methods | 7 frozen backbones (ResNet50, ViT-S/16; ImageNet or SSL4EO; RGB or 13 bands), logistic-regression probe, 3 seeds, label-equivalence estimate |
+| Status | Linear-probe results complete (168 runs). Fine-tuning, LoRA, Prithvi-EO-2.0 and GEO-Bench: code ready, not run |
+| Hardware used | NVIDIA RTX 4060 (8 GB VRAM), 16 CPU threads, 15 GB RAM; feature extraction 26 to 54 s per backbone |
+
+![Accuracy on the random and the spatial split](figures/random_vs_spatial.png)
+
+*Test accuracy of the seven frozen backbones on the random and the spatial split, by label fraction.*
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Abstract](#abstract)
+- [Key results](#key-results)
+- [Motivation](#motivation) and [Contributions](#contributions)
+- [Data](#data) and [Methods](#methods)
+- [Results and discussion](#results-and-discussion)
+- [Validity and limitations](#validity-and-limitations)
+- [Reproducibility](#reproducibility) and [Repository structure](#repository-structure)
+- [Planned work](#planned-work)
+- [Citation](#citation), [Acknowledgements](#acknowledgements-and-data-licences) and [Licence](#licence)
+
+## Quick start
+
+```bash
+git clone https://github.com/kasim672/eurosat-sentinel2.git
+cd eurosat-sentinel2
+python3.11 -m venv .venv && source .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements.txt
+python scripts/download_data.py splits eurosat          # about 2.07 GB into data/eurosat/
+python -m pytest -q -p no:cacheprovider                 # data and GPU tests skip when absent
+python src/datasets/cache.py                            # one-time uint16 cache of the GeoTIFFs
+python src/extract_features.py                          # first experiment: features of 7 backbones
+python src/linear_probe.py                              # random-split linear probes (84 runs)
+```
+
+`bash scripts/run_all.sh` runs the random-split chain in one go (the script uses `choom`, which is Linux only).
+Pretrained weights are fetched by TorchGeo and timm on first use.
 
 ## Abstract
 
@@ -30,8 +81,6 @@ Test accuracy, mean over 3 seeds, linear probe on frozen features (`results/line
 
 The standard deviation over seeds, accuracy at 5% and 10% labels, and macro-F1 are in [`docs/results.md`](docs/results.md).
 "Drop at 100%" is random-split accuracy minus spatial-split accuracy, in percentage points.
-
-![Accuracy on the random and the spatial split](figures/random_vs_spatial.png)
 
 ## Motivation
 

@@ -1,6 +1,6 @@
 # Label efficiency of Sentinel-2 foundation models on EuroSAT: SSL4EO-S12 versus ImageNet transfer
 
-[![tests](https://github.com/kasim672/eurosat-foundation-model-label-efficiency/actions/workflows/tests.yml/badge.svg)](https://github.com/kasim672/eurosat-foundation-model-label-efficiency/actions/workflows/tests.yml)
+[![tests](https://github.com/kasim672/eurosat-sentinel2/actions/workflows/tests.yml/badge.svg)](https://github.com/kasim672/eurosat-sentinel2/actions/workflows/tests.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
 
@@ -231,7 +231,7 @@ Metadata is in [`CITATION.cff`](CITATION.cff).
   author  = {Ghanchi, Kasim},
   title   = {{EuroSAT}: do {Sentinel-2} foundation models need fewer labels than {ImageNet} models?},
   year    = {2026},
-  url     = {https://github.com/kasim672/eurosat-foundation-model-label-efficiency},
+  url     = {https://github.com/kasim672/eurosat-sentinel2},
   license = {MIT}
 }
 ```

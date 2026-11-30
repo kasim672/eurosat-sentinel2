@@ -5,6 +5,6 @@ type: software
 authors:
   - family-names: Ghanchi
     given-names: Kasim
-repository-code: "https://github.com/kasim672/eurosat-foundation-model-label-efficiency"
+repository-code: "https://github.com/kasim672/eurosat-sentinel2"
 license: MIT
 date-released: "2026-11-29"

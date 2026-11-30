@@ -7,7 +7,7 @@ Verification scripts: `src/datasets/verify_data.py`, `src/datasets/cache.py`.
 ## EuroSAT MS (all 13 Sentinel-2 bands)
 
 Source zip: `EuroSATallBands.zip` from
-<https://huggingface.co/datasets/torchgeo/eurosat> (2.07 GB, 27,000 GeoTIFFs).
+<https://huggingface.co/datasets/torchgeo/eurosat> (2.07 GB, 27,000 GeoTIFFs; 2,067,725,275 bytes, SHA-256 `751f070f9bffa2eed48b24ca2dd0b02959280c08837e8c9a5532a67ba611df59`). All downloads are made with `scripts/download_data.py`, which checks sizes and checksums where they are known; the Hugging Face files use pinned revisions.
 Split lists (committed under `data/eurosat/`): `eurosat-{train,val,test}.txt`
 from the same HF dataset repo.
 
@@ -86,3 +86,43 @@ accept 13-band input without random re-initialization of the stem.
 64 × 64 input → `F.interpolate(..., size=224, mode="bilinear")` → normalize → frozen
 backbone → pooled feature vector (ResNet50: 2048-d global-avg-pool; ViT-S: 384-d CLS).
 Features saved as float16 under `features/` (gitignored).
+
+## Models and data for the planned experiments
+
+### Prithvi-EO-2.0-100M-TL (downloaded, not yet used on EuroSAT)
+
+| Item | Detail |
+|---|---|
+| Repository | `ibm-nasa-geospatial/Prithvi-EO-2.0-100M-TL`, revision `2c84e383194986040f883cc43d7869002c425e1b` |
+| Files used | `Prithvi_EO_V2_100M_TL.pt` (454,660,610 bytes), `prithvi_mae.py`, `config.json`, `inference.py`, `README.md`, `requirements.txt` (454.7 MB in total) |
+| Licence | Apache-2.0 (Hugging Face model card metadata) |
+| Citation | Szwarcman et al. (2024), arXiv:2412.02732 (`docs/references.bib`) |
+| Input | six bands in the order Blue, Green, Red, Narrow NIR, SWIR 1, SWIR 2; pretraining on HLS V2 at 30 m (model card) |
+| `config.json` | `bands` B02, B03, B04, B05, B06, B07 (HLS band names), `mean` [1087, 1342, 1433, 2734, 1958, 1363], `std` [2248, 2179, 2178, 1850, 1242, 1049], `img_size` 224, patch size (1, 16, 16), `embed_dim` 768, `depth` 12, `num_frames` 4 |
+| Measured | the encoder has 86,237,186 parameters; the checkpoint also holds the decoder |
+
+The model card lists the band order in words. The mean and std values are read from `config.json`; the model card text does not state them. The HLS names B05, B06, B07 in `config.json` are the Landsat-style names of the Narrow NIR, SWIR 1 and SWIR 2 bands. Their Sentinel-2 counterparts are B8A, B11 and B12. This identification follows the model card band names and was not checked against HLS product documentation (UNVERIFIED).
+The 300M and 600M variants were not downloaded: the 300M checkpoint is 1,326,660,716 bytes, which together with m-eurosat exceeds the download budget of this study. The 100M-TL variant is the smallest variant with more than 10M parameters (tiny-TL has 5M).
+Two caveats for EuroSAT: the pretraining data are 30 m HLS surface reflectance products, while EuroSAT patches are 10 m Sentinel-2 (the processing level of EuroSAT was not verified here), and the position embeddings are rebuilt for one time step because the checkpoint was trained with four.
+
+### GEO-Bench m-eurosat (downloaded, not yet used)
+
+| Item | Detail |
+|---|---|
+| Source | `recursix/geo-bench-1.0` on Hugging Face (dataset), file `classification_v1.0/m-eurosat.zip`, revision `1e5754337032f097396db62cc15a5ff88f4618e8`; 275,741,001 bytes, 454 MB unzipped |
+| Content | 4,000 HDF5 files (one image each, 13 bands, 64 x 64); default partition 2,000 train, 1,000 valid, 1,000 test; label-fraction partitions 0.01x to 1.00x |
+| Licence | The `LICENSE` file inside the archive: images CC-BY-4.0, labels MIT. The Hugging Face repository metadata states `cc-by-sa-4.0`. The two statements differ and the difference was not resolved (UNVERIFIED). |
+| Citation | Lacoste et al. (2023), GEO-Bench; original data Helber et al. (2019) |
+| Band order | The dataset names read B01, B02, ..., B08, B8A, B09, B10, B11, B12. With the 13 datasets taken in this name order and compared with 300 EuroSAT images in EuroSAT file order (B01..B08, B09, B10, B11, B12, B8A), the per-band means of 300 m-eurosat training images differ by 1% to 7% (`check_band_order`). If the names are trusted and compared with EuroSAT in SSL4EO order (B8A after B08), the relative differences of the last five positions are 0.70, 0.98, 147, 0.40 and 1.33. The data are therefore in EuroSAT file order and the names at positions 9 to 13 are wrong. Measured once on 300 + 300 images; no other check was made. |
+| Classes | 10, in the order Industrial Buildings, Residential Buildings, Annual Crop, Permanent Crop, River, Sea and Lake, Herbaceous Vegetation, Highway, Pasture, Forest (`task_specs.pkl`); mapped to the class names of this repository in `src/datasets/geobench_eurosat.py` |
+
+The archive is unzipped to `data/geobench/` (git-ignored). Pickled metadata are read with a restricted unpickler that does not execute code.
+
+## Deferred downloads
+
+These files were not downloaded because of their size. To use them, fetch them with `huggingface_hub` (for example `snapshot_download(repo_id, allow_patterns=[...])`) and set `PRITHVI_DIR` to the directory that holds the files.
+
+| Item | Size | Note |
+|---|---|---|
+| `ibm-nasa-geospatial/Prithvi-EO-2.0-300M-TL` checkpoint | 1,326,660,716 bytes | Larger variant of the model in this study |
+| `ibm-nasa-geospatial/Prithvi-EO-2.0-600M-TL` | not recorded | Larger variant |

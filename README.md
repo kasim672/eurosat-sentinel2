@@ -111,7 +111,7 @@ Details: [`docs/methodology.md`](docs/methodology.md).
 
 ## Results and discussion
 
-Full tables (accuracy and macro-F1 on both splits, label equivalence, agricultural classes, compute cost): [`docs/results.md`](docs/results.md).
+Full tables (accuracy and macro-F1 on both splits, label equivalence, agricultural classes, compute cost): [`docs/results.md`](docs/results.md). Figure captions and a documentation index are in `docs/results.md` and [`docs/README.md`](docs/README.md).
 
 ![Label equivalence](figures/label_equivalence.png)
 
@@ -153,7 +153,7 @@ An earlier version of this README stated that SSL4EO at 1% labels exceeds every 
 
 ## Validity and limitations
 
-**Fine-tuning has not been run.** `src/finetune.py` is written. It has been executed only for two optimisation steps on random tensors with a small model (unit test). No fine-tuning result is reported here, and the findings above apply to frozen features with a linear head only.
+**Fine-tuning has not been run.** `src/finetune.py` is written. It has been executed only for two optimisation steps (a unit test on random tensors with a small model, and a smoke run on one labelled subset whose metrics are not reported). No fine-tuning result is reported here, and the findings above apply to frozen features with a linear head only.
 
 - **Validated:** unit tests for band reordering, nested subsets, split disjointness, metrics against scikit-learn, label-equivalence interpolation and a two-step training smoke test (`docs/test_output.txt`). Every number in this README is computed from a CSV in `results/`.
 - **Not tested:** fine-tuning, LoRA, other foundation models, other datasets, non-European or arid and irrigated land, the cause of the spatial gap, other input resolutions.
@@ -173,8 +173,11 @@ Environment: Python 3.11.8, torch 2.11.0+cu128, torchgeo 0.8.1, timm 1.0.30, sci
 
 ```bash
 python -m pip install -r requirements.txt
-# place EuroSATallBands.zip in data/eurosat/ (the split lists are in the repository)
+python scripts/download_data.py splits eurosat   # split lists and EuroSATallBands.zip into data/eurosat/
 ```
+
+The download step checks the byte count of every file and the SHA-256 checksum of the 2,067,725,275-byte archive, and re-checks an existing file instead of fetching it again.
+The split lists are also committed. The optional files for the planned experiments (Prithvi-EO-2.0-100M-TL weights, about 455 MB, and GEO-Bench m-eurosat, 275,741,001 bytes) are fetched with `python scripts/download_data.py prithvi geobench`.
 
 | Stage | Command | Measured runtime |
 |---|---|---|
@@ -194,30 +197,30 @@ Which command writes which file: [`docs/reproducibility.md`](docs/reproducibilit
 ## Repository structure
 
 ```
-src/             constants, datasets/, models/, evaluation/, extract_features.py, linear_probe.py,
+src/             common/ (download helper), constants, datasets/, models/, evaluation/, extract_features.py, linear_probe.py,
                  linear_probe_spatial.py, label_equivalence.py, make_figures.py, agri_figures.py,
-                 finetune.py (not run on real data)
+                 finetune.py, lora_finetune.py, prithvi_probe.py, geobench_eval.py (none run on real data)
 data/eurosat/    split lists (the archive is git-ignored)
 data/splits/     nested subset indices
 experiments/     per-run config, metrics and confusion matrix (random and spatial)
 results/         CSV summaries and fact files (read-only outputs)
 figures/         PNG figures
-docs/            methodology.md, results.md, model_card.md, data_and_models.md, reproducibility.md,
+docs/            README.md (index), methodology.md, results.md, model_card.md, data_and_models.md, reproducibility.md,
                  literature_review.md, references.bib, test_output.txt
 tests/           pytest suite
-scripts/         run_all.sh
+scripts/         run_all.sh, download_data.py
 .github/         workflows/tests.yml
 ```
 
 ## Planned work
 
-Each item is a separate experiment. Results will be added to `docs/results.md` only after they exist as CSV files.
+Each item is a separate experiment. The code for all five exists and has been exercised only by unit tests and smoke tests (two optimisation steps, or forward passes on random tensors). No result of these experiments exists yet. Results will be added to `docs/results.md` only after they exist as CSV files. Commands are in [`docs/reproducibility.md`](docs/reproducibility.md).
 
-1. **Full fine-tuning of the four 13-band backbones** at 1%, 5%, 10% and 100% labels with 3 seeds. Question: does the SSL4EO advantage at low label fractions remain when the whole network is trained?
-2. **Fine-tuning on the spatial split.** Question: does the smaller random-to-spatial drop of SSL4EO models also hold after fine-tuning?
-3. **LoRA on the SSL4EO ViT-S.** Question: how much of the full fine-tuning accuracy does a low-rank adapter recover with far fewer trainable parameters?
-4. **Prithvi-EO-2.0 on the six matching bands.** Question: how does a larger Earth-observation foundation model compare with SSL4EO at the same label fractions?
-5. **GEO-Bench m-eurosat.** Question: do the ranking and the label-efficiency findings hold on an independent version of EuroSAT?
+1. **Full fine-tuning of the four 13-band backbones** (`src/finetune.py`) at 1%, 5%, 10% and 100% labels with 3 seeds, 1,500 steps per run. Question: does the SSL4EO advantage at low label fractions remain when the whole network is trained?
+2. **Fine-tuning on the spatial split** (`--split spatial`). Question: does the smaller random-to-spatial drop of SSL4EO models also hold after fine-tuning?
+3. **LoRA on the SSL4EO ViT-S** (`src/lora_finetune.py`, rank 8, 225,034 trainable parameters, 0.98% of the model). Question: how much of the full fine-tuning accuracy does a low-rank adapter recover with far fewer trainable parameters?
+4. **Prithvi-EO-2.0-100M-TL on the six matching bands** (`src/models/prithvi.py`, `src/prithvi_probe.py`), frozen features and the same linear probe. The 300M and 600M variants are not planned: the 300M checkpoint is 1.3 GB, and full fine-tuning of it does not fit in 8 GB of GPU memory under the estimate in `docs/data_and_models.md`. Question: how does a larger Earth-observation foundation model compare with SSL4EO at the same label fractions?
+5. **GEO-Bench m-eurosat** (`src/datasets/geobench_eurosat.py`, `src/geobench_eval.py`), linear probe of the SSL4EO and ImageNet 13-band ResNet50. Question: do the ranking and the label-efficiency findings hold on an independent version of EuroSAT? The m-eurosat band names do not match the data order (documented in `docs/data_and_models.md`).
 
 ## Citation
 

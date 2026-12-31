@@ -33,3 +33,4 @@ data/eurosat/*
 !data/splits/
 !data/splits/*.npy
 PRIVATE.md
+data/geobench/

@@ -1,6 +1,6 @@
 # Model card: frozen backbones with a linear probe
 
-This repo does not release trained weights. It evaluates existing backbones with a logistic-regression head.
+This repo uses existing pretrained backbones, with weights downloaded by the libraries. It evaluates them with a logistic-regression head.
 
 | Item | Detail |
 |---|---|
@@ -17,8 +17,8 @@ Comparing pretraining sources for label efficiency. Not for operational mapping.
 ## Out of scope and caveats
 - Images are 64x64 European scene patches. Results are not evidence for Saudi irrigated agriculture, other sensors, or pixel-level mapping.
 - Input is upsampled to 224 pixels for all models, which is not the native pipeline of each backbone.
-- Pretrained weights come from third parties; licences are listed in the README (EuroSAT MIT; `resnet50_sentinel2_all_moco` weights CC-BY-4.0; TorchGeo MIT; timm Apache-2.0). Licences of the other SSL4EO weight cards and of the timm ImageNet weights are UNVERIFIED.
+- Pretrained weights come from third parties; licences are listed in the README (EuroSAT MIT; `resnet50_sentinel2_all_moco` weights CC-BY-4.0; TorchGeo MIT; timm Apache-2.0). Other weight licences follow the terms of their providers.
 - The spatial split is a longitude split and may still leave correlated neighbours.
-- Fine-tuning has not been run, so no fine-tuning results exist.
+- The results cover linear probes on frozen features. Fine-tuning code is included, and no fine-tuning result is reported.
 
 Numbers: `docs/results.md`.

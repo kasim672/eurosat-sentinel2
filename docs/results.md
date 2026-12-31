@@ -112,3 +112,20 @@ f1_mean is the mean over 3 seeds from the summary CSVs. recall, precision and th
 | vit_imagenet_rgb | 21665664 | 25.92 | 522.8 |
 | vit_imagenet_13 | 22648704 | 32.25 | 892.6 |
 | vit_ssl4eo_13 | 22648704 | 36.87 | 892.0 |
+
+## Figures
+
+All figures are written by `src/make_figures.py` or `src/agri_figures.py` from the CSV files in `results/`.
+
+| Figure | Caption |
+|---|---|
+| `figures/accuracy_vs_fraction.png` | Test accuracy against label fraction (mean and standard deviation over 3 seeds) for the seven backbones, random split. |
+| `figures/macro_f1_vs_fraction.png` | Test macro-F1 against label fraction, same setting. |
+| `figures/rgb_vs_13band.png` | RGB input (dashed) against 13-band input (solid) for each backbone family, random split. |
+| `figures/per_class_f1_frac1.png` | Per-class F1 for each backbone at 1% labels, mean over seeds. |
+| `figures/confusion_r50_ssl4eo_13_frac1.png`, `figures/confusion_r50_ssl4eo_13_frac100.png` | Row-normalised confusion matrices of `r50_ssl4eo_13` at 1% and 100% labels (one seed). |
+| `figures/confusion_r50_imagenet_rgb_frac1.png`, `figures/confusion_r50_imagenet_rgb_frac100.png` | Row-normalised confusion matrices of `r50_imagenet_rgb` at 1% and 100% labels (one seed). |
+| `figures/random_vs_spatial.png` | Test accuracy on the random and the longitude-based spatial split at each label fraction. |
+| `figures/label_equivalence.png` | Number of ImageNet labels that match the SSL4EO accuracy at 1%, 5% and 10% labels, random split. |
+| `figures/agri_classes.png` | F1 of the four agricultural and vegetation classes and the main confusion target, on both splits. |
+

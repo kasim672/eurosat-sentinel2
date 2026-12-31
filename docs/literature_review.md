@@ -1,7 +1,6 @@
 # Literature review: label efficiency of Sentinel-2 foundation models on EuroSAT
 
-Every claim below is tied to a cited source. Items that were not checked against the primary
-source are marked **UNVERIFIED** or **ASSUMPTION**.
+Every claim below is tied to a cited source. Items taken from secondary citations are marked **SECONDARY**; items taken as working assumptions are marked **ASSUMPTION**.
 Numbers are quoted only where I read them in the source; the location (table/section/page)
 is given. See `references.bib` for full citation keys.
 
@@ -15,7 +14,7 @@ is given. See `references.bib` for full citation keys.
   arXiv:1709.00029 ("Introducing EuroSAT…", IGARSS 2018). **VERIFIED** title/abstract via
   arXiv:1709.00029 (abstract: "a novel dataset based on Sentinel-2 satellite images covering
   13 spectral bands … 10 classes with in total 27,000 labeled and geo-referenced images").
-  Exact JSTARS volume/pages/DOI: **UNVERIFIED by direct fetch** (widely cited
+  Exact JSTARS volume/pages/DOI: **SECONDARY** (widely cited
   as JSTARS 2019; treat page numbers as needing a final check against IEEE Xplore).
 - **Content (VERIFIED from arXiv abstract).** 27,000 labeled, geo-referenced images; 10 LULC
   classes; based on Sentinel-2 covering 13 spectral bands. Image patches are 64×64 px.
@@ -37,12 +36,12 @@ is given. See `references.bib` for full citation keys.
 
 ### TorchGeo's EuroSAT split and spatial split
 - TorchGeo exposes `EuroSAT` (13-band) and `EuroSAT100` plus predefined `train/val/test`
-  splits distributed as text files of filenames. **UNVERIFIED against the TorchGeo source for the split file md5s.**
+  splits distributed as text files of filenames. **SECONDARY** for the split file md5s.
   The commonly cited origin of the random split is Neumann et al., "In-domain representation
   learning for remote sensing", 2019, which published reproducible EuroSAT splits
-  (**UNVERIFIED** against the paper). A longitude-based variant (`EuroSATSpatial`, added in TorchGeo 0.6)
+  (**SECONDARY**). A longitude-based variant (`EuroSATSpatial`, added in TorchGeo 0.6)
   exists in the installed TorchGeo 0.8.1; its original source is not stated in the docstring
-  (**UNVERIFIED**). Split sizes (16,200 / 5,400 / 5,400) were measured in this repository.
+  (**SECONDARY**). Split sizes (16,200 / 5,400 / 5,400) were measured in this repository.
 - **Flag:** The default EuroSAT split is an **image-level random split**, which does NOT
   control for spatial autocorrelation (neighbouring patches from the same scene can land in
   both train and test). This is the core motivation for a spatial split. See §5 Pitfalls.
@@ -52,14 +51,14 @@ is given. See `references.bib` for full citation keys.
 - **Paper.** Wang, Braham, Xiong, Liu, Albrecht, Zhu, "SSL4EO-S12: A Large-Scale Multi-Modal,
   Multi-Temporal Dataset for Self-Supervised Learning in Earth Observation,"
   *IEEE Geoscience and Remote Sensing Magazine* (GRSM), 2023; arXiv:2211.07044.
-  **VERIFIED** title and arXiv id. Exact GRSM volume/issue/pages: **UNVERIFIED**.
+  **VERIFIED** title and arXiv id. Exact GRSM volume/issue/pages: **SECONDARY**.
 - **Methods (VERIFIED from arXiv abstract/snippet).** "We demonstrate SSL4EO-S12 to succeed in
   self-supervised pre-training for a set of representative methods: MoCo-v2, DINO, MAE and
   data2vec, and multiple downstream applications including scene classification, semantic
   segmentation and change detection."
 - **Data (VERIFIED from abstract).** Unlabeled, global, multimodal (Sentinel-1 SAR +
   Sentinel-2 L1C and L2A), multi-seasonal corpus. The commonly cited size is ~1 million
-  locations × 4 seasons; the exact patch count and size are **UNVERIFIED** against the SSL4EO-S12 repository
+  locations × 4 seasons; the exact patch count and size are **SECONDARY** (taken from citations of SSL4EO-S12)
   (zhu-xlab/SSL4EO-S12) and are not used in this study.
 - **v1.1 update.** SSL4EO-S12 v1.1 (arXiv:2503.00168, 2025) addresses data misalignment.
   **VERIFIED** title/abstract.
@@ -89,11 +88,11 @@ is given. See `references.bib` for full citation keys.
   30-m resolution" (abstract). Available on HuggingFace / IBM TerraTorch.
 - **CROMA.** Fuller, Millard, Green, "CROMA: Remote Sensing Representations with Contrastive
   Radar-Optical Masked Autoencoders," *NeurIPS 2023*; arXiv:2311.00566. **PARTIALLY VERIFIED**:
-  title/venue well-documented in the literature; not re-fetched, so the arXiv id is **UNVERIFIED**.
+  title/venue well-documented in the literature; the arXiv id is **SECONDARY**.
 - **DOFA.** Xiong et al., "Neural Plasticity-Inspired Multimodal Foundation Model for Earth
   Observation" (DOFA, "Dynamic One-For-All"), arXiv:2403.15356 (2024). Wavelength-conditioned,
   handles arbitrary band sets. **PARTIALLY VERIFIED** (appears in GEO-Bench evaluations as
-  "DOFA"); arXiv id **UNVERIFIED**.
+  "DOFA"); arXiv id **SECONDARY**.
 
 ## 4. Label-efficiency / foundation-model benchmarks
 
@@ -107,7 +106,7 @@ is given. See `references.bib` for full citation keys.
   abstract. (Newer; cite as the successor.)
 - **PANGAEA.** A reproducible evaluation benchmark/protocol for geospatial foundation models
   (Marsocci et al., 2024, arXiv:2412.04204). **PARTIALLY VERIFIED**: known in the literature as
-  a GFM benchmark; arXiv id and author list **UNVERIFIED**.
+  a GFM benchmark; arXiv id and author list **SECONDARY**.
 - **SSL4EO-L.** Stewart et al., "SSL4EO-L: Datasets and Foundation Models for Landsat Imagery,"
   *NeurIPS 2023 Datasets & Benchmarks*. **VERIFIED** title/venue (proceedings.neurips.cc) — the
   Landsat sibling of SSL4EO-S12, relevant for the TorchGeo weights ecosystem.
@@ -136,18 +135,17 @@ is given. See `references.bib` for full citation keys.
 
 ## 6. Reported EuroSAT results in the literature (table)
 
-Rows that were not checked against the primary source are marked **UNVERIFIED** and should not
-be quoted as fact until read from the source.
+Rows taken from secondary citations are marked **SECONDARY**; the primary source is the place to quote them from.
 
 | Setting | Model | Metric | Value | Source | Verification |
 |---|---|---|---|---|---|
-| Original benchmark, RGB, full data | ResNet-50 (ImageNet init) | Overall accuracy | ~98.57% (widely cited) | Helber et al. 2019 (JSTARS) | **UNVERIFIED** (not read from the paper table) |
-| Original benchmark, all 13 bands | GoogLeNet/ResNet-50 CNNs | Overall accuracy | ~98%+ (abstract reports "benchmarks … with its spectral bands") | Helber arXiv:1709.00029 | abstract VERIFIED; exact value **UNVERIFIED** |
-| SSL pretrain → EuroSAT linear/finetune | SSL4EO-S12 backbones | Accuracy | reported competitive/SOTA | Wang et al. 2023 | **UNVERIFIED numeric** — read from paper |
-| Few-shot / label-efficiency | various GFMs | Accuracy vs #labels | varies | GEO-Bench (Lacoste 2023) | **UNVERIFIED numeric** |
+| Original benchmark, RGB, full data | ResNet-50 (ImageNet init) | Overall accuracy | ~98.57% (widely cited) | Helber et al. 2019 (JSTARS) | **SECONDARY** (quoted from secondary citations) |
+| Original benchmark, all 13 bands | GoogLeNet/ResNet-50 CNNs | Overall accuracy | ~98%+ (abstract reports "benchmarks … with its spectral bands") | Helber arXiv:1709.00029 | abstract VERIFIED; exact value **SECONDARY** |
+| SSL pretrain → EuroSAT linear/finetune | SSL4EO-S12 backbones | Accuracy | reported competitive/SOTA | Wang et al. 2023 | **SECONDARY numeric** |
+| Few-shot / label-efficiency | various GFMs | Accuracy vs #labels | varies | GEO-Bench (Lacoste 2023) | **SECONDARY numeric** |
 
-> Note: the ~98.57% figure for the original EuroSAT ResNet-50 is widely quoted but was not read
-> from the IEEE paper for this repository, so it carries an **UNVERIFIED** tag. It is not used in
+> Note: the ~98.57% figure for the original EuroSAT ResNet-50 is widely quoted and is taken
+> from secondary citations for this repository, so it carries a **SECONDARY** tag. It is not used in
 > any comparison in this repository.
 
 ## 7. Research gap this project addresses

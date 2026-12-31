@@ -20,7 +20,7 @@ At 100% labels every seed has the same training set and the solver is determinis
 For an SSL4EO model with accuracy a at n labels, find the number of labels n' at which the matched ImageNet model reaches a. Accuracy as a function of log10(labels) is linearly interpolated between the four measured points. If a exceeds the ImageNet accuracy at 100% the result is reported as `>100%` and no extrapolation is done. "best_imagenet" uses, per fraction, the highest accuracy over all ImageNet backbones. The estimate rests on four points per curve.
 
 ## Agricultural classes (`src/agri_figures.py`)
-For AnnualCrop, PermanentCrop, Pasture and HerbaceousVegetation, at 1% and 100% labels, for the best ImageNet (`r50_imagenet_rgb`) and best SSL4EO (`r50_ssl4eo_13`) model on both splits. F1 is the mean over seeds from the summary CSV. Recall, precision and the main confusion use confusion matrices summed over the three seeds. Both splits have saved confusion matrices.
+For AnnualCrop, PermanentCrop, Pasture and HerbaceousVegetation, at 1% and 100% labels, for the best ImageNet model at 100% labels (`r50_imagenet_rgb`) and the best SSL4EO model (`r50_ssl4eo_13`) on both splits. F1 is the mean over seeds from the summary CSV. Recall, precision and the main confusion use confusion matrices summed over the three seeds. Both splits have saved confusion matrices.
 
 ## Fine-tuning, LoRA, Prithvi and GEO-Bench code (included, covered by unit tests)
 This section describes code that is included and tested with two-step runs or forward passes on random tensors.

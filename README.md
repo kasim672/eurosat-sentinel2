@@ -37,7 +37,7 @@ EuroSAT has 27,000 Sentinel-2 patches in 10 land-use classes.
 
 Seven frozen backbones feed a linear probe, a simple classifier.
 
-With 1% of the labels, the Sentinel-2 ResNet50 reaches 0.940. The best ImageNet model reaches 0.850.
+With 1% of the labels, the Sentinel-2 ResNet50 reaches 0.940. The best ImageNet model at 1%, the ViT-S/16 on RGB, reaches 0.886.
 
 That ImageNet model needs about 1,359 labels to match it, 8.3 times more.
 
@@ -60,7 +60,7 @@ The counts come from `results/data_facts.json` and the README: 27,000 patches, 1
 
 ![Test accuracy at 1% labels for 7 backbones](media/key-result.png)
 
-The values come from `results/linear_probe_summary.csv`, as listed in the README table: 0.940 for the Sentinel-2 ResNet50 on 13 bands and 0.850 for the best ImageNet model at 1% labels, mean of 3 seeds.
+The values come from `results/linear_probe_summary.csv`, as listed in the README table: 0.940 for the Sentinel-2 ResNet50 on 13 bands and 0.886 for the best ImageNet model at 1% labels (ViT-S/16 on RGB), mean of 3 seeds.
 
 ## Contents
 
@@ -98,7 +98,7 @@ Pretrained weights are fetched by TorchGeo and timm on first use.
 We compare how many labelled images seven frozen backbones need for 10-class land-use classification on EuroSAT (27,000 Sentinel-2 patches, 13 bands).
 The backbones are ResNet50 and ViT-S/16, pretrained either on ImageNet (timm) or on Sentinel-2 with self-supervised MoCo (SSL4EO-S12, TorchGeo), with RGB or 13-band input.
 A logistic-regression head is trained on 1%, 5%, 10% and 100% of the training labels with 3 seeds, on a random split and on a longitude-based spatial split (168 linear-probe runs).
-With 1% of the labels (163 images) the SSL4EO ResNet50 on 13 bands reaches 0.940 test accuracy, against 0.789 for the ImageNet ResNet50 on 13 bands and 0.850 for the best ImageNet model (ResNet50 on RGB).
+With 1% of the labels (163 images) the SSL4EO ResNet50 on 13 bands reaches 0.940 test accuracy, against 0.789 for the ImageNet ResNet50 on 13 bands, 0.850 for the ImageNet ResNet50 on RGB, and 0.886 for the best ImageNet model at 1%, the ViT-S/16 on RGB.
 Its accuracy with 163 labels equals that of the ImageNet 13-band ResNet50 trained on all 16,200 labels (0.9402 against 0.9396), but is below the ImageNet RGB models at 100% labels (0.961 to 0.963).
 Under the spatial split, accuracy at 100% labels drops by 1.1 to 2.3 points for SSL4EO models and by 3.0 to 5.3 points for ImageNet models.
 The results cover linear probes on frozen features. They do not show whether the advantage persists when the whole network is trained end to end.
@@ -207,9 +207,9 @@ Full tables (accuracy and macro-F1 on both splits, label equivalence, agricultur
 At every label fraction and on both splits, each SSL4EO model is more accurate than its ImageNet counterpart with the same architecture and input.
 At 1% labels the random-split gap between `r50_ssl4eo_13` and `r50_imagenet_13` is 15.1 points, and between `vit_ssl4eo_13` and `vit_imagenet_13` it is 6.5 points.
 At 100% labels the gaps are 4.6 and 2.7 points.
-Against the best ImageNet model (`r50_imagenet_rgb`), `r50_ssl4eo_13` is 9.0 points higher at 1% and 2.2 points higher at 100%.
+Against `r50_imagenet_rgb`, the best ImageNet model at 100% labels, `r50_ssl4eo_13` is 9.0 points higher at 1% and 2.2 points higher at 100%. Against the best ImageNet model at 1%, `vit_imagenet_rgb` (0.886), it is 5.4 points higher.
 
-The label-equivalence estimate (`results/label_equivalence.csv`) gives, for `r50_ssl4eo_13` at 1% labels (163 images, accuracy 0.9402), about 1,359 labels for the best ImageNet model, a factor of 8.3.
+The label-equivalence estimate (`results/label_equivalence.csv`) gives, for `r50_ssl4eo_13` at 1% labels (163 images, accuracy 0.9402), about 1,359 labels for the best ImageNet model, a factor of 8.3. Here the best ImageNet model is taken at each label budget, as the strongest of the four ImageNet configurations (`src/label_equivalence.py`).
 For the 13-band ImageNet ResNet50 the target is not reached with all 16,200 labels (0.9396), so the entry is `>100%`.
 For the ViT-S pair at 1% labels the estimate is 1,558 labels (a factor of 9.6). At 5% and 10% labels the ImageNet 13-band models do not reach the SSL4EO accuracy even with 100% of the labels (`>100%`).
 These factors rest on four measured points per curve and a linear interpolation, so they are estimates.
@@ -249,7 +249,7 @@ An earlier version of this README stated that SSL4EO at 1% labels exceeds every 
 - **Hyperparameters.** Three seeds and a three-value weight-decay grid.
 - **Preprocessing.** The same 64 to 224 resize is used for all models; it is not each model's native pipeline and may favour some models.
 - **Label equivalence** uses four points per curve and linear interpolation in log10(labels).
-- **Test-set selection.** Weight decay was selected on validation data only. The best ImageNet model (`r50_imagenet_rgb`) was identified after seeing test results, which slightly favours the ImageNet baseline in comparisons against "the best ImageNet model".
+- **Test-set selection.** Weight decay was selected on validation data only. The best ImageNet model at 100% labels (`r50_imagenet_rgb`) was identified after seeing test results, which slightly favours the ImageNet baseline in comparisons against it.
 - **Spatial leakage.** A longitude split may still leave correlated tiles at the boundary. The split design is taken from the TorchGeo docstring.
 - **Scope.** EuroSAT consists of 64 x 64 scene patches from Europe. The results say nothing about pixel-level mapping.
 
